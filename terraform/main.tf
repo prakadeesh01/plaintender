@@ -23,6 +23,24 @@ resource "google_artifact_registry_repository" "images" {
   format        = "DOCKER"
   description   = "Container images for ${var.service_name}"
   depends_on    = [google_project_service.apis]
+
+  # Delete every stored image...
+  cleanup_policies {
+    id     = "delete-old"
+    action = "DELETE"
+    condition {
+      tag_state = "ANY"
+    }
+  }
+
+  # Except the newest 3. Each push is stored as 3 versions, so that's 9.
+  cleanup_policies {
+    id     = "keep-last-3-images"
+    action = "KEEP"
+    most_recent_versions {
+      keep_count = 3 * 3
+    }
+  }
 }
 
 # --- Service accounts ---
