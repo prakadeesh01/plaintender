@@ -19,3 +19,9 @@ def test_home_shows_app_name() -> None:
     response = client.get("/")
     assert response.status_code == 200
     assert "PlainTender" in response.text
+
+
+def test_home_shows_greeting() -> None:
+    """/ says in one line what the site does."""
+    response = client.get("/")
+    assert "Ask about UK public contracts in plain English." in response.text
