@@ -6,9 +6,10 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
+# pyproject.toml says which packages; the lock file says which exact versions
+COPY pyproject.toml requirements.lock.txt ./
 COPY src ./src
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir -c requirements.lock.txt .
 
 RUN useradd --create-home appuser
 USER appuser
