@@ -20,9 +20,13 @@ def health() -> str:
 
 @app.get("/", response_class=HTMLResponse)
 def home() -> str:
-    """Return a minimal landing page showing the deployed commit.
+    """Return a minimal landing page with a greeting and the deployed commit.
 
     Returns:
-        A small HTML page with the app name and build identifier.
+        A small HTML page with the app name, a one-line greeting and the build ID.
     """
-    return f"<h1>{settings.app_name}</h1><p>build: {settings.git_sha}</p>"
+    return (
+        f"<h1>{settings.app_name}</h1>"
+        "<p>Ask about UK public contracts in plain English.</p>"
+        f"<p>build: {settings.git_sha}</p>"
+    )
